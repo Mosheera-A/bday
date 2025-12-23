@@ -1,0 +1,274 @@
+* {
+  box-sizing: border-box;
+}
+
+/* ================= GLOBAL THEME ================= */
+body {
+  margin: 0;
+  font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  background: radial-gradient(circle at top, #2a0000, #000 70%);
+  color: #fff;
+}
+
+.wrap {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  gap: 18px;
+  text-align: center;
+
+}
+#statusText {
+  font-style: italic;
+}
+
+/* ================= INTRO OVERLAY ================= */
+#introOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.9);
+  display: grid;
+  place-items: center;
+  z-index: 9999;
+}
+
+.intro-box {
+  background: #0b0000;
+  border: 2px solid #e10600;
+  border-radius: 20px;
+  padding: 24px;
+  width: min(360px, 92vw);
+  box-shadow: 0 0 40px rgba(225,6,0,0.6);
+}
+
+.intro-row {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.intro-img {
+  width: 150px;
+  border-radius: 12px;
+  box-shadow: 0 0 20px rgba(225,6,0,0.6);
+}
+
+.intro-text {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+/* ================= BUTTON ================= */
+button {
+  padding: 12px 16px;
+  border: none;
+  border-radius: 12px;
+  background: #e10600;
+  color: #fff;
+  font-weight: 800;
+  cursor: pointer;
+  letter-spacing: 0.3px;
+}
+
+/* ================= BIRTHDAY TEXT ================= */
+.birthday-text {
+  margin-top: 12px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #ffe5e5;
+  text-shadow:
+    0 0 8px rgba(255, 0, 0, 0.5),
+    0 0 16px rgba(255, 0, 0, 0.3);
+}
+
+
+/* ================= CAKE (HYBRID) ================= */
+.cake-area {
+  display: grid;
+  place-items: center;
+  gap: 10px;
+}
+
+/* wrapper anchors candles to image */
+.cake-wrapper {
+  position: relative;
+  width: 240px; /* tweak if you want bigger/smaller cake */
+}
+
+.cake-img {
+  width: 100%;
+  display: block;
+}
+
+/* ================= CANDLES ================= */
+.candles {
+  position: absolute;
+  top: 18px;              /* 🔥 adjust slightly if needed */
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 16px;
+}
+
+.candle {
+  width: 14px;
+  height: 55px;
+  background: repeating-linear-gradient(
+    45deg,
+    #fff,
+    #fff 6px,
+    red 6px,
+    red 12px
+  );
+  border-radius: 8px;
+  position: relative;
+}
+
+.candle::after {
+  content: "";
+  position: absolute;
+  top: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 12px;
+  background: #000;
+  border-radius: 3px;
+}
+
+.flame {
+  position: absolute;
+  top: -28px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 16px;
+  height: 24px;
+  background: radial-gradient(circle, #fff6a8, orange, red);
+  border-radius: 50%;
+  animation: flicker 0.15s infinite alternate;
+}
+
+.candle[data-lit="0"] .flame {
+  display: none;
+}
+
+@keyframes flicker {
+  from {
+    opacity: 0.8;
+    transform: translateX(-50%) scale(1);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) scale(1.1);
+  }
+}
+
+/* ================= MIC METER ================= */
+.panel {
+  width: min(420px, 92vw);
+}
+
+.meter {
+  height: 12px;
+  background: #222;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.meter-bar {
+  height: 100%;
+  width: 0%;
+  background: red;
+  transition: width 80ms linear;
+}
+
+.footer {
+  opacity: 0.6;
+  font-size: 0.9rem;
+}
+
+/* ===== END BUTTON ===== */
+#endBtn {
+  position: fixed;
+  bottom: 18px;
+  right: 18px;
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.1);
+  color: #fff;
+  border: 1px solid rgba(255,255,255,0.3);
+  cursor: pointer;
+  z-index: 1000;
+}
+
+#endBtn:hover {
+  background: rgba(255,255,255,0.25);
+}
+
+/* ===== FINAL OVERLAY ===== */
+#finalOverlay {
+  position: fixed;
+  inset: 0;
+  background: transparent;
+  display: none;
+  place-items: center;
+  z-index: 9999;
+  pointer-events: none;
+}
+
+.final-message {
+  pointer-events: auto;
+  background: rgba(0, 0, 0, 0.6);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.2);
+  border-radius: 20px;
+  padding: 28px 32px;
+  max-width: 420px;
+  text-align: center;
+  font-size: 1.2rem;
+  font-style: italic;
+  line-height: 1.6;
+  color: #fff;
+  box-shadow:
+    0 0 40px rgba(255, 0, 0, 0.35),
+    0 0 80px rgba(255, 0, 0, 0.15);
+  animation: fadeUp 1s ease forwards;
+}
+
+.final-message span {
+  display: block;
+  margin-top: 14px;
+  font-style: normal;
+  font-weight: 600;
+  opacity: 0.9;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 420px) {
+  .intro-row {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .intro-img {
+    width: 120px;
+  }
+
+  .birthday-text {
+    font-size: 1.2rem;
+  }
+}
